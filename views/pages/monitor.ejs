@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCTV Monitor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+<style>
+:root{
+    --bg-main:linear-gradient(180deg,#020617,#020617,#041b1f);
+    --bg-soft:#020617cc;
+
+    --card:#020617;
+    --card-soft:#020617aa;
+    --border:#1e293b;
+
+    --primary:#38bdf8;
+    --primary-soft:#0f172a;
+
+    --success:#22c55e;
+    --success-soft:#052e1a;
+
+    --text:#e5e7eb;
+    --muted:#94a3b8;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+
+body{
+    min-height:100vh;
+    background:var(--bg-main);
+    color:var(--text);
+}
+
+/* ===== NAV ===== */
+.top-nav{
+    position:sticky;
+    top:0;
+    z-index:30;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 20px;
+    background:var(--bg-soft);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+}
+
+.back-btn{
+    background:#020617;
+    border:1px solid var(--primary);
+    color:var(--primary);
+    padding:7px 18px;
+    border-radius:14px;
+    font-size:13px;
+    font-weight:500;
+    cursor:pointer;
+    transition:.25s;
+}
+.back-btn:hover{
+    background:var(--primary);
+    color:#020617;
+}
+
+.nav-title{
+    font-family:'Orbitron';
+    font-size:14px;
+    letter-spacing:2px;
+    color:var(--primary);
+}
+
+/* ===== LAYOUT ===== */
+.app{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+    padding:22px;
+    min-height:calc(100vh - 70px);
+}
+
+@media(max-width:900px){
+    .app{grid-template-columns:1fr;}
+}
+
+/* ===== CARD ===== */
+.card{
+    background:linear-gradient(180deg,#020617,#020617);
+    border:1px solid var(--border);
+    border-radius:22px;
+    box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.02),
+        0 25px 60px rgba(0,0,0,.45);
+    overflow:hidden;
+}
+
+/* ===== VIDEO ===== */
+.video-card{
+    display:flex;
+    flex-direction:column;
+}
+
+.video-wrapper{
+    position:relative;
+    flex:1;
+    background:radial-gradient(circle at top,#0f172a,#020617);
+}
+
+video{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    cursor:grab;
+    transform-origin:center;
+    touch-action:none;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:600;
+    font-size:14px;
+    letter-spacing:.5px;
+    color:var(--primary);
+    background:rgba(2,6,23,.85);
+    z-index:10;
+}
+
+/* ===== CONTROLS ===== */
+.controls{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:14px 16px;
+    border-top:1px solid var(--border);
+    background:linear-gradient(180deg,#020617,#020617);
+}
+
+.btn{
+    background:#020617;
+    border:1px solid var(--primary);
+    color:var(--primary);
+    padding:7px 16px;
+    border-radius:14px;
+    font-size:13px;
+    font-weight:500;
+    cursor:pointer;
+    transition:.25s;
+}
+.btn:hover{
+    background:var(--primary);
+    color:#020617;
+}
+
+.controls strong{
+    margin-left:auto;
+    font-size:13px;
+    color:var(--success);
+    letter-spacing:.3px;
+}
+
+/* ===== INFO ===== */
+.info{
+    grid-column:1/-1;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+    padding:20px;
+}
+
+.info-item{
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:16px;
+    background:linear-gradient(180deg,#020617,#020617);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.03);
+}
+
+.info-title{
+    font-size:12px;
+    color:var(--muted);
+    letter-spacing:.5px;
+}
+
+.info-value{
+    margin-top:8px;
+    font-size:15px;
+    font-weight:600;
+    color:var(--primary);
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-nav">
+    <button class="back-btn" onclick="goBack()">← Kembali</button>
+    <div class="nav-title">CCTV MONITOR</div>
+</div>
+
+<div class="app">
+
+<!-- VIDEO 1 -->
+<div class="card video-card">
+    <div class="video-wrapper">
+        <div id="overlay0" class="overlay">Connecting…</div>
+        <video id="video0" autoplay muted playsinline></video>
+    </div>
+    <div class="controls">
+        <button class="btn" onclick="zoomIn(0)">＋ Zoom</button>
+        <button class="btn" onclick="zoomOut(0)">－ Zoom</button>
+        <button class="btn" onclick="resetZoom(0)">Reset</button>
+        <button class="btn" onclick="fullscreen(0)">Fullscreen</button>
+        <strong>YOLO Prediction</strong>
+    </div>
+</div>
+
+<!-- VIDEO 2 -->
+<div class="card video-card">
+    <div class="video-wrapper">
+        <div id="overlay1" class="overlay">Connecting…</div>
+        <video id="video1" autoplay muted playsinline></video>
+    </div>
+    <div class="controls">
+        <button class="btn" onclick="zoomIn(1)">＋ Zoom</button>
+        <button class="btn" onclick="zoomOut(1)">－ Zoom</button>
+        <button class="btn" onclick="resetZoom(1)">Reset</button>
+        <button class="btn" onclick="fullscreen(1)">Fullscreen</button>
+        <strong>Raw Stream</strong>
+    </div>
+</div>
+
+<!-- INFO -->
+<div class="card info">
+    <div class="info-item">
+        <div class="info-title">📍 Lokasi</div>
+        <div class="info-value"><%= stream.lokasi %></div>
+    </div>
+    <div class="info-item">
+        <div class="info-title">📡 Stream</div>
+        <div class="info-value">HLS m3u8</div>
+    </div>
+</div>
+
+</div>
+
+<script>
+function goBack(){
+    if(history.length>1) history.back();
+    else location.href="/";
+}
+
+const streams=[
+    { video:video0, overlay:overlay0, url:"<%= hls_o %>" },
+    { video:video1, overlay:overlay1, url:"<%= hls %>" }
+];
+
+const players=[];
+
+function createPlayer({video,overlay,url}){
+    let scale=1,x=0,y=0,drag=false,sx=0,sy=0;
+    let hls=null,lastTime=0;
+
+    const apply=()=>video.style.transform=`translate(${x}px,${y}px) scale(${scale})`;
+
+    function init(){
+        overlay.style.display="flex";
+        overlay.innerText="Connecting…";
+
+        if(hls){hls.destroy();hls=null;}
+
+        if(Hls.isSupported()){
+            hls=new Hls({lowLatencyMode:true});
+            hls.loadSource(url);
+            hls.attachMedia(video);
+            hls.on(Hls.Events.MANIFEST_PARSED,()=>{
+                overlay.style.display="none";
+                video.play().catch(()=>{});
+            });
+            hls.on(Hls.Events.ERROR,(_,d)=>{
+                if(d.fatal){
+                    overlay.innerText="Reconnecting…";
+                    setTimeout(init,1500);
+                }
+            });
+        }else{
+            video.src=url;
+        }
+    }
+
+    setInterval(()=>{
+        if(!video.paused){
+            if(video.currentTime===lastTime) init();
+            lastTime=video.currentTime;
+        }
+    },5000);
+
+    video.addEventListener("wheel",e=>{
+        e.preventDefault();
+        scale+=e.deltaY>0?-0.2:0.2;
+        scale=Math.max(1,Math.min(scale,5));
+        if(scale===1)x=y=0;
+        apply();
+    },{passive:false});
+
+    const p=e=>e.touches?e.touches[0]:e;
+    video.addEventListener("mousedown",e=>{
+        if(scale<=1)return;
+        drag=true;const d=p(e);sx=d.clientX-x;sy=d.clientY-y;
+    });
+    window.addEventListener("mousemove",e=>{
+        if(!drag)return;
+        const d=p(e);x=d.clientX-sx;y=d.clientY-sy;apply();
+    });
+    window.addEventListener("mouseup",()=>drag=false);
+
+    video.addEventListener("touchstart",e=>{
+        if(scale<=1)return;
+        drag=true;const d=p(e);sx=d.clientX-x;sy=d.clientY-y;
+    },{passive:false});
+    video.addEventListener("touchmove",e=>{
+        if(!drag)return;
+        e.preventDefault();
+        const d=p(e);x=d.clientX-sx;y=d.clientY-sy;apply();
+    },{passive:false});
+    video.addEventListener("touchend",()=>drag=false);
+
+    init();
+
+    return{
+        zoomIn(){scale=Math.min(scale+0.2,5);apply();},
+        zoomOut(){scale=Math.max(scale-0.2,1);if(scale===1)x=y=0;apply();},
+        reset(){scale=1;x=y=0;apply();},
+        fullscreen(){video.requestFullscreen?.();}
+    };
+}
+
+streams.forEach(s=>players.push(createPlayer(s)));
+
+function zoomIn(i){players[i].zoomIn();}
+function zoomOut(i){players[i].zoomOut();}
+function resetZoom(i){players[i].reset();}
+function fullscreen(i){players[i].fullscreen();}
+</script>
+
+</body>
+</html>

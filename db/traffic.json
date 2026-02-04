@@ -1,0 +1,72 @@
+[
+  {
+    "cctv_id": "cctv_1",
+    "date": "2026-01-28",
+    "hour": "22",
+    "samples": 164,
+    "car": 50,
+    "motorcycle": 8,
+    "bus": 0,
+    "truck": 0
+  },
+  {
+    "cctv_id": "cctv_1",
+    "date": "2026-01-28",
+    "hour": "23",
+    "samples": 427,
+    "car": 159,
+    "motorcycle": 41,
+    "bus": 1,
+    "truck": 0
+  },
+  {
+    "cctv_id": "cctv_1",
+    "date": "2026-02-03",
+    "hour": "12",
+    "samples": 121,
+    "car": 255,
+    "motorcycle": 32,
+    "bus": 4,
+    "truck": 6
+  },
+  {
+    "cctv_id": "cctv_1",
+    "date": "2026-02-03",
+    "hour": "13",
+    "samples": 501,
+    "car": 1031,
+    "motorcycle": 183,
+    "bus": 8,
+    "truck": 28
+  },
+  {
+    "cctv_id": "cctv_1",
+    "date": "2026-02-03",
+    "hour": "14",
+    "samples": 69,
+    "car": 144,
+    "motorcycle": 33,
+    "bus": 3,
+    "truck": 3
+  },
+  {
+    "cctv_id": "cctv_1",
+    "date": "2026-02-03",
+    "hour": "18",
+    "samples": 6,
+    "car": 16,
+    "motorcycle": 0,
+    "bus": 0,
+    "truck": 0
+  },
+  {
+    "cctv_id": "cctv_1",
+    "date": "2026-02-04",
+    "hour": "08",
+    "samples": 26,
+    "car": 27,
+    "motorcycle": 2,
+    "bus": 0,
+    "truck": 0
+  }
+]
